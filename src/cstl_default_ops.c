@@ -50,7 +50,6 @@ static size_t cstl_str_hash(const void *value)
   return h;
 }
 
-//返回-1表示内存分配错误，返回0表示正常
 static int cstl_str_copy(void *address, const void *value)
 {
   const char *str_old = *(const char **)value;
@@ -67,7 +66,8 @@ static int cstl_str_copy(void *address, const void *value)
 
 static void cstl_str_destroy(void *adress)
 {
-  free(*(char **)(adress));
+  free(*(char **)adress);
+  *(char **)adress = NULL;
 }
 
 //str_ops定义

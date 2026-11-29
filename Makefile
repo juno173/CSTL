@@ -2,39 +2,44 @@ CC       := gcc
 CPPFLAGS := -Iinclude
 CFLAGS   := -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP
 
-SRC      := $(wildcard src/*.c)
-OBJ      := $(SRC:.c=.o)
-TESTS    := $(basename $(wildcard tests/*.c))
-EXAMPLES := $(basename $(wildcard examples/*.c))
+# 若编译选项中含 NDEBUG，则关闭测试
+ifneq ($(findstring NDEBUG,$(CPPFLAGS) $(CFLAGS)),)
+  TESTS_DISABLED := 1
+endif
 
-all: lib                                  
+SRC := $(wildcard src/*.c)
+OBJ := $(patsubst src/%.c,build/src/%.o,$(SRC))
 
-lib: $(OBJ)                               
+ifndef TESTS_DISABLED
+  TESTS := $(wildcard tests/*.c)
+  TEXE  := $(patsubst tests/%.c,build/tests/%.exe,$(TESTS))
+  TWIN  := $(subst /,\,$(TEXE))
+endif
 
-src/%.o: src/%.c
+all: lib
+lib: $(OBJ)
+
+build/src/%.o: src/%.c
+	@if not exist build\src mkdir build\src
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
-tests/%.exe: tests/%.c $(OBJ)
+build/tests/%.exe: tests/%.c $(OBJ)
+	@if not exist build\tests mkdir build\tests
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(OBJ) -o $@
 
-examples/%.exe: examples/%.c $(OBJ)
-	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(OBJ) -o $@
-
-test: $(OBJ) $(addsuffix .exe,$(TESTS))     
-	@for t in $(TESTS); do \
-		echo "== $$t"; ./$$t.exe || exit 1; \
-	done
-
-run: $(OBJ) $(addsuffix .exe,$(EXAMPLES))  
-	@for e in $(EXAMPLES); do \
-		echo "== $$e"; ./$$e.exe; \
-	done
+ifdef TESTS_DISABLED
+test:
+	@echo NDEBUG is defined: tests are disabled, nothing to do.
+else
+test: $(OBJ) $(TEXE)
+	@$(if $(TESTS),,$(error no test files found in tests/))
+	@$(foreach t,$(TWIN),echo == $(t) && $(t) && ) echo ALL TESTS PASSED
+endif
 
 clean:
-	rm -f src/*.o src/*.d
-	rm -f tests/*.exe tests/*.d
-	rm -f examples/*.exe examples/*.d
+	@-rmdir /S /Q build 2>nul
+	@echo clean done
 
--include $(OBJ:.o=.d) $(TESTS:=.d) $(EXAMPLES:=.d)
+-include $(OBJ:.o=.d) $(TEXE:.exe=.d)
 
-.PHONY: all lib test run clean
+.PHONY: all lib test clean
