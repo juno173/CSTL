@@ -18,7 +18,6 @@ int main()
 
   assert(int_ops->copy == NULL);
   assert(int_ops->destroy == NULL);
-  assert(int_ops->key_of == NULL);
   for (int i = 0, j = 1; i < 1000; i++, j++){
     assert(int_ops->cmp(&i, &j) < 0);
     assert(int_ops->cmp(&j, &i) > 0);
@@ -27,7 +26,6 @@ int main()
   }
   printf("默认int_ops函数正常\n");
 
-  assert(str_ops->key_of == NULL);
   assert(str_ops->cmp(&str1, &str2) < 0);
   assert(str_ops->cmp(&str2, &str1) > 0);
   assert(str_ops->cmp(&str1, &str1) == 0);

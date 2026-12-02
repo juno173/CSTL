@@ -8,7 +8,6 @@
 typedef struct cstl_ops{
   int (*cmp)(const void *p_of_a, const void *p_of_b);
   size_t (*hash)(const void *p_of_value);
-  const void *(*key_of)(const void *p_of_value);
   int (*copy)(void *address, const void *p_of_value);
   void (*destroy)(void *address);
 } cstl_ops;
