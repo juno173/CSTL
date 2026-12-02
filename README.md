@@ -11,3 +11,4 @@
   make clean清理编译文件与应用程序
 注意：
   1.ops中的destroy需保证释放内存后指针为NULL
+  2.ops中的copy内存分配失败退出前，需free已经分配的内存

@@ -6,3 +6,5 @@
   更改Makefile
   完成darray及其test
   完成默认ops的test
+0.3.0
+  完成list及其test

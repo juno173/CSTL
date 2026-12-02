@@ -43,7 +43,7 @@ cstl_darray cstl_darray_create(const size_t size_of_element,
   const size_t num_of_elements,
   const cstl_ops *ops)
 {
-  if (num_of_elements == 0 || size_of_element == 0 || ops == NULL)
+  if (num_of_elements == 0 || size_of_element == 0 || !ops)
     return NULL;
 
   cstl_darray da;
