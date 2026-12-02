@@ -21,6 +21,7 @@ cstl_list_position cstl_list_get_head(const cstl_list l);
 cstl_list_position cstl_list_get_tail(const cstl_list l);
 cstl_list_position cstl_list_get_next(const cstl_list_position p);
 cstl_list_position cstl_list_get_last(const cstl_list_position p);
+//不建议改返回的指针的值，除非你知道你在干什么
 void *cstl_list_get_element(const cstl_list_position p);
 //请确保p指向l中的节点，同时p未被删除
 int cstl_list_insert_before(cstl_list l, cstl_list_position p, const void *value);

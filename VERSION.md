@@ -8,3 +8,5 @@
   完成默认ops的test
 0.3.0
   完成list及其test
+0.3.1
+  添加了list中get_element函数的使用提示
