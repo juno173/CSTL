@@ -173,6 +173,50 @@ int cstl_list_destroy_tail(cstl_list l)
   return 0;
 }
 
+void *cstl_list_pop_head(cstl_list l)
+{
+  if (cstl_list_is_empty(l))
+    return NULL;
+
+  cstl_list_position p;
+  void *content;
+
+  p = l->head;
+  if (p->next){
+    p->next->last = NULL;
+    l->head = p->next;
+  }
+  else
+    l->head = l->tail = NULL;
+  
+  content = p->content;
+  free(p);
+  l->size--;
+  return content;
+}
+
+void *cstl_list_pop_tail(cstl_list l)
+{
+  if (cstl_list_is_empty(l))
+    return NULL;
+
+  cstl_list_position p;
+  void *content;
+
+  p = l->tail;
+  if (p->last){
+    p->last->next = NULL;
+    l->tail = p->last;
+  }
+  else
+    l->head = l->tail = NULL;
+
+  content = p->content;
+  free(p);
+  l->size--;
+  return content;
+}
+
 cstl_list_position cstl_list_get_head(const cstl_list l)
 {
   return l->head;

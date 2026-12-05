@@ -17,6 +17,12 @@ int cstl_list_insert_to_head(cstl_list l, const void *value);
 int cstl_list_insert_to_tail(cstl_list l, const void *value);
 int cstl_list_destroy_head(cstl_list l);
 int cstl_list_destroy_tail(cstl_list l);
+//注意：返回的指针对应的内存所有权归你
+//哪怕无内部资源，也请在不用后free返回的指针
+void *cstl_list_pop_head(cstl_list l);
+//注意：返回的指针对应的内存所有权归你
+//哪怕无内部资源，也请在不用后free返回的指针
+void *cstl_list_pop_tail(cstl_list l);
 cstl_list_position cstl_list_get_head(const cstl_list l);
 cstl_list_position cstl_list_get_tail(const cstl_list l);
 cstl_list_position cstl_list_get_next(const cstl_list_position p);

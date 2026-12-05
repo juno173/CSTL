@@ -17,3 +17,7 @@
 0.5.0
   完成stack及其test
   修正darray中at函数的使用提示
+0.6.0
+  向list添加两个函数
+  完成queue及其test
+  修正darray中返回指针的函数的使用提示

@@ -2,7 +2,6 @@
 #include "cstl_darray.h"
 #include "cstl_default_ops.h"
 #include <stdlib.h>
-#include <string.h>
 
 typedef struct cstl_stack{
   cstl_darray da;
@@ -50,7 +49,7 @@ void *cstl_stack_pop(cstl_stack s)
   return cstl_darray_pop_back(s->da);
 }
 
-void *cstl_stack_top(cstl_stack s)
+void *cstl_stack_top(const cstl_stack s)
 {
   return cstl_darray_at(s->da, cstl_darray_get_size(s->da) - 1);
 }

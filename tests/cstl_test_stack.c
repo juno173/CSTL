@@ -22,7 +22,6 @@ int main()
     assert(*(int *)cstl_stack_pop(s) == 200 - i);
   assert(cstl_stack_get_size(s) == 1);
   assert(cstl_stack_is_empty(s) == 0);
-  printf("create函数正常\n");
   printf("push函数正常\n");
   printf("get_size函数正常\n");
   printf("pop函数正常\n");
