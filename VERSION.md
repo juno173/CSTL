@@ -14,3 +14,6 @@
   去除ops结构中的key_of函数，同步更新了其test
 0.4.0
   完成hashmap及其test
+0.5.0
+  完成stack及其test
+  修正darray中at函数的使用提示

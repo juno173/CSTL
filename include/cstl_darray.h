@@ -22,7 +22,7 @@ int cstl_darray_write(cstl_darray da, const size_t i, const void *value);
 //不建议改返回的数组，除非你知道你在干什么
 void *cstl_darray_get_array(const cstl_darray da);
 int cstl_darray_push_back(cstl_darray da, const void *value);
-//注意：返回的指针对应的内存所有权归你
+//注意：返回的指针对应的元素的内部内存所有权归你
 void *cstl_darray_pop_back(cstl_darray da);
 int cstl_darray_insert(cstl_darray da, const size_t i, const void *value);
 int cstl_darray_erase(cstl_darray da, const size_t i);
