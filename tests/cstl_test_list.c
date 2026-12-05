@@ -117,4 +117,6 @@ int main()
   printf("destroy函数正常\n");
 
   printf("\n\n----------list一切正常----------\n\n\n");
+
+  return 0;
 }

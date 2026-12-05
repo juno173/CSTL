@@ -9,6 +9,8 @@
 0.3.0
   完成list及其test
 0.3.1
-  添加了list中get_element函数的使用提示
+  添加list中get_element函数的使用提示
 0.3.2
-  去除了ops结构中的key_of函数，同步更新了其test
+  去除ops结构中的key_of函数，同步更新了其test
+0.4.0
+  完成hashmap及其test
