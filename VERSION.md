@@ -23,3 +23,6 @@
   修正darray中返回指针的函数的使用提示
 0.7.0
   完成heap及其test
+1.0.0
+  完成README编写
+  修改Makefile
