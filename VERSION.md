@@ -26,3 +26,5 @@
 1.0.0
   完成README编写
   修改Makefile
+1.0.1
+  添加LICENSE
