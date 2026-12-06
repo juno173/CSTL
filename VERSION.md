@@ -21,3 +21,5 @@
   向list添加两个函数
   完成queue及其test
   修正darray中返回指针的函数的使用提示
+0.7.0
+  完成heap及其test
