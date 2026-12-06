@@ -28,3 +28,5 @@
   修改Makefile
 1.0.1
   添加LICENSE
+1.0.2
+  往README里添加了时尚小物品

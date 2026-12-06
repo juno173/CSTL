@@ -1,3 +1,5 @@
+![License](https://img.shields.io/badge/license-MIT-blue)
+
 # CSTL
 
 作者：Juno
