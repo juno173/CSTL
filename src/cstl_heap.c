@@ -82,8 +82,8 @@ cstl_heap cstl_heap_create(const size_t size_of_element,
   }
 
   if ((h->da = cstl_darray_create(size_of_element, num_of_elements, ops)) == NULL){
-    free(h);
     free(h->temp);
+    free(h);
     return NULL;
   }
 

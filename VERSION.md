@@ -30,3 +30,5 @@
   添加LICENSE
 1.0.2
   往README里添加了时尚小物品
+1.0.3
+  修复heap中先free后用的问题
